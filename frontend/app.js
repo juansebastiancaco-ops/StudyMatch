@@ -1,3 +1,4 @@
+// StudyMatch - frontend estatico (despliegue automatico desde GitHub)
 const root = document.getElementById('root');
 const DIAS = {MONDAY:'Lunes',TUESDAY:'Martes',WEDNESDAY:'Miércoles',THURSDAY:'Jueves',FRIDAY:'Viernes',SATURDAY:'Sábado',SUNDAY:'Domingo'};
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
