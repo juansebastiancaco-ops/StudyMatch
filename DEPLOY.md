@@ -18,13 +18,10 @@ Arquitectura de despliegue:
 
    | Variable      | Valor                                                        |
    |---------------|--------------------------------------------------------------|
-   | `DB_URL`      | `jdbc:mariadb://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}` |
-   | `DB_HOST`     | `${{MySQL.MYSQLHOST}}`                                       |
-   | `DB_PORT`     | `${{MySQL.MYSQLPORT}}`                                       |
-   | `DB_NAME`     | `${{MySQL.MYSQLDATABASE}}`                                   |
+   | `DB_URL`      | `jdbc:mysql://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}?allowPublicKeyRetrieval=true&sslMode=DISABLED` |
    | `DB_USER`     | `${{MySQL.MYSQLUSER}}`                                       |
    | `DB_PASSWORD` | `${{MySQL.MYSQLPASSWORD}}`                                   |
-   | `DB_INIT`     | `true` (importa `sql/schema.sql` y `sql/seed.sql` al arrancar) |
+   | `DB_INIT`     | `true` (aplica `sql/schema.sql` y `sql/seed.sql` al arrancar) |
    | `JWT_SECRET`  | una cadena larga y aleatoria                                 |
 
    `PORT` lo inyecta Railway automaticamente y el API ya escucha en
@@ -72,7 +69,8 @@ cd frontend && vercel --prod
 | `DB_URL`        | JDBC URL de MariaDB/MySQL                    | local   |
 | `DB_USER`       | Usuario de la base de datos                  | `studymatch` |
 | `DB_PASSWORD`   | Contrasena de la base de datos               | `studymatch` |
-| `DB_INIT`       | Importa esquema + seed al arrancar           | `false` |
+| `DB_INIT`       | Aplica esquema + seed al arrancar            | `false` |
+| `DB_INIT_DIR`   | Carpeta con `schema.sql` y `seed.sql`        | `/app/sql` o `sql` |
 | `JWT_SECRET`    | Secreto HS256 para los tokens                | dev     |
 | `CORS_ORIGINS`  | Origenes permitidos (coma separada)          | `*`     |
 
